@@ -1,0 +1,2 @@
+
+<BLEConfigurator:shared>:*bleconfigurator.shared.generated.resources:com.bleconfigurator:com.bleconfigurator.data.ble:com.bleconfigurator.di:com.bleconfigurator.platform:*com.bleconfigurator.presentation.bluetooth:+com.bleconfigurator.presentation.components:%com.bleconfigurator.presentation.home:+com.bleconfigurator.presentation.management:+com.bleconfigurator.presentation.navigation:&com.bleconfigurator.presentation.theme

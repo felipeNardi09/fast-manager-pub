@@ -1,0 +1,114 @@
+package com.bleconfigurator.presentation.bluetooth
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bleconfigurator.platform.rememberBluetoothPermissionsLauncher
+import com.bleconfigurator.presentation.components.AppHeader
+import com.bleconfigurator.presentation.components.PrimaryButton
+import com.bleconfigurator.presentation.components.SecondaryButton
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun BluetoothScreen(
+    onBack: () -> Unit,
+    viewModel: BluetoothViewModel = koinViewModel()
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val requestPermissions = rememberBluetoothPermissionsLauncher { granted ->
+        if (granted) viewModel.onStartScan() else viewModel.onPermissionDenied()
+    }
+
+    Scaffold(
+        topBar = { AppHeader(title = "Bluetooth", onBack = onBack) }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .padding(16.dp)
+        ) {
+            StatusCard(label = state.connectionStatusLabel)
+            Spacer(Modifier.height(12.dp))
+
+            state.errorMessage?.let {
+                ErrorBanner(message = it)
+                Spacer(Modifier.height(12.dp))
+            }
+
+            PrimaryButton(
+                text = state.scanButtonLabel,
+                onClick = {
+                    if (state.isScanning) viewModel.onStopScan()
+                    else requestPermissions()
+                },
+                enabled = !state.isBusy,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            if (state.connectedDeviceId != null) {
+                Spacer(Modifier.height(8.dp))
+                SecondaryButton(
+                    text = "DESCONECTAR",
+                    onClick = viewModel::onDisconnect,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            Text(
+                text = "Dispositivos encontrados",
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(Modifier.height(8.dp))
+
+            if (state.devices.isEmpty()) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 32.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (state.isScanning) "Procurando..."
+                            else "Nenhum dispositivo. Toque em \"Iniciar busca\".",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    )
+                }
+            } else {
+                LazyColumn(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    items(items = state.devices, key = { it.id }) { device ->
+                        BleDeviceRow(
+                            device = device,
+                            isConnected = state.connectedDeviceId == device.id,
+                            onClick = { viewModel.onConnect(device) }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
