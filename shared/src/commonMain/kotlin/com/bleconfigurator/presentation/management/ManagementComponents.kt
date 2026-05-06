@@ -1,8 +1,6 @@
 package com.bleconfigurator.presentation.management
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -15,16 +13,27 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bleconfigurator.presentation.theme.BrandGold
@@ -91,46 +100,92 @@ internal fun ConfigRow(
 }
 
 @Composable
-internal fun NumberStepper(
+internal fun NumberInput(
     value: Int,
-    onDecrement: () -> Unit,
-    onIncrement: () -> Unit,
-    displayValue: String = value.toString()
+    onValueChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    minValue: Int = 0,
+    maxValue: Int = Int.MAX_VALUE,
+    decimalPlaces: Int = 0
 ) {
-    val borderColor = MaterialTheme.colorScheme.outline
-    val onSurface = MaterialTheme.colorScheme.onSurface
-    Row(
-        modifier = Modifier.border(1.dp, borderColor, RoundedCornerShape(8.dp)),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clickable(onClick = onDecrement),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(text = "−", style = MaterialTheme.typography.titleMedium, color = onSurface)
-        }
-        Box(modifier = Modifier.width(1.dp).height(36.dp).background(borderColor))
-        Box(
-            modifier = Modifier.width(64.dp).height(36.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = displayValue,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = onSurface
-            )
-        }
-        Box(modifier = Modifier.width(1.dp).height(36.dp).background(borderColor))
-        Box(
-            modifier = Modifier
-                .size(36.dp)
-                .clickable(onClick = onIncrement),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(text = "+", style = MaterialTheme.typography.titleMedium, color = onSurface)
+    val divisor = remember(decimalPlaces) {
+        var d = 1
+        repeat(decimalPlaces) { d *= 10 }
+        d
+    }
+
+    fun format(v: Int): String {
+        if (decimalPlaces == 0) return v.toString()
+        val intPart = v / divisor
+        val fracPart = (v % divisor).toString().padStart(decimalPlaces, '0')
+        return "$intPart.$fracPart"
+    }
+
+    fun parse(text: String): Int? {
+        if (text.isBlank()) return null
+        return if (decimalPlaces == 0) {
+            text.toIntOrNull()
+        } else {
+            text.replace(',', '.').toDoubleOrNull()?.let { (it * divisor).toInt() }
         }
     }
+
+    var localText by remember { mutableStateOf(format(value)) }
+
+    LaunchedEffect(value) {
+        if (parse(localText) != value) {
+            localText = format(value)
+        }
+    }
+
+    val borderColor = MaterialTheme.colorScheme.outline
+    val onSurface = MaterialTheme.colorScheme.onSurface
+
+    BasicTextField(
+        value = localText,
+        onValueChange = { newText ->
+            val filtered = if (decimalPlaces == 0) {
+                newText.filter { it.isDigit() }
+            } else {
+                val normalized = newText.replace(',', '.').filter { it.isDigit() || it == '.' }
+                val firstDot = normalized.indexOf('.')
+                if (firstDot < 0) {
+                    normalized
+                } else {
+                    normalized.substring(0, firstDot + 1) +
+                        normalized.substring(firstDot + 1).replace(".", "")
+                }
+            }
+            localText = filtered
+            val parsed = parse(filtered)
+            if (parsed != null) {
+                val coerced = parsed.coerceIn(minValue, maxValue)
+                if (coerced != value) onValueChange(coerced)
+            }
+        },
+        singleLine = true,
+        textStyle = TextStyle(
+            color = onSurface,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            textAlign = TextAlign.Center
+        ),
+        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (decimalPlaces == 0) KeyboardType.Number else KeyboardType.Decimal
+        ),
+        modifier = modifier,
+        decorationBox = { innerTextField ->
+            Box(
+                modifier = Modifier
+                    .width(96.dp)
+                    .height(36.dp)
+                    .border(1.dp, borderColor, RoundedCornerShape(8.dp))
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                innerTextField()
+            }
+        }
+    )
 }

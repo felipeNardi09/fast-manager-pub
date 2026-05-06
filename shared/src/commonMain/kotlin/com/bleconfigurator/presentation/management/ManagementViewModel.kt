@@ -22,7 +22,8 @@ data class ManagementState(
     val stepsForward: Int = 1800,
     val stepsBackward: Int = 200,
     val selectedSensor: SensorModel = SensorModel.FT_330,
-    val adjustValue: Int = 15,
+    val valorTap: Int = 200,
+    val valorProveta: Int = 200,
     val cupDistance: Int = 100,
     val ledColor: String = "FF0000",
     val clientTimeout: Int = 5,
@@ -42,6 +43,14 @@ class ManagementViewModel(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
             initialValue = _state.value.toConfigPayload().toUartString()
+        )
+
+    val zeroCalibrationPreview: StateFlow<String> = _state
+        .map { it.toConfigPayload().copy(adjust = 1000).toUartString() }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = _state.value.toConfigPayload().copy(adjust = 1000).toUartString()
         )
 
     private val _messages = MutableStateFlow<List<ChatMessage>>(emptyList())
@@ -74,11 +83,20 @@ class ManagementViewModel(
     fun updateStepsForward(value: Int) = _state.update { it.copy(stepsForward = value) }
     fun updateStepsBackward(value: Int) = _state.update { it.copy(stepsBackward = value) }
     fun updateSelectedSensor(sensor: SensorModel) = _state.update { it.copy(selectedSensor = sensor) }
-    fun updateAdjustValue(value: Int) = _state.update { it.copy(adjustValue = value) }
+    fun updateValorTap(value: Int) = _state.update { it.copy(valorTap = value) }
+    fun updateValorProveta(value: Int) = _state.update { it.copy(valorProveta = value) }
     fun updateCupDistance(value: Int) = _state.update { it.copy(cupDistance = value) }
     fun updateLedColor(color: String) = _state.update { it.copy(ledColor = color) }
     fun updateClientTimeout(value: Int) = _state.update { it.copy(clientTimeout = value) }
     fun updateUseHallPositioning(value: Boolean) = _state.update { it.copy(useHallPositioning = value) }
+
+    fun sendZeroCalibration() {
+        val uart = _state.value.toConfigPayload().copy(adjust = 1000).toUartString()
+        platformLogInfo(LOG_TAG, "zero_calibration uart = $uart")
+        viewModelScope.launch {
+            sendChatMessage(text = uart, forceSuccess = false)
+        }
+    }
 
     fun sendConfig() {
         val payload = _state.value.toConfigPayload()

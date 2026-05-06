@@ -27,10 +27,9 @@ fun OtherConfigs(
             title = "Client Timeout (s)",
             subtitle = "Timeout do cliente"
         ) {
-            NumberStepper(
+            NumberInput(
                 value = clientTimeout,
-                onDecrement = { if (clientTimeout > 0) onClientTimeoutChange(clientTimeout - 1) },
-                onIncrement = { onClientTimeoutChange(clientTimeout + 1) }
+                onValueChange = onClientTimeoutChange
             )
         }
         Spacer(modifier = Modifier.height(12.dp))

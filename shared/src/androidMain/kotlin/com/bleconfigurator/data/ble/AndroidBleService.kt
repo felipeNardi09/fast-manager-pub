@@ -13,14 +13,20 @@ import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanResult
 import android.content.Context
 import com.bleconfigurator.platform.platformLogInfo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import java.util.UUID
 
 class AndroidBleService(private val context: Context) : BleService {
@@ -46,6 +52,10 @@ class AndroidBleService(private val context: Context) : BleService {
     private var txCharacteristic: BluetoothGattCharacteristic? = null
     private var connectingDevice: BleDevice? = null
     private var negotiatedMtu: Int = DEFAULT_MTU
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    @Volatile private var userInitiatedDisconnect = false
+    private var reconnectJob: Job? = null
 
     private val scanCallback = object : ScanCallback() {
         override fun onScanResult(callbackType: Int, result: ScanResult) {
@@ -100,6 +110,9 @@ class AndroidBleService(private val context: Context) : BleService {
             return
         }
         stopScan()
+        userInitiatedDisconnect = false
+        reconnectJob?.cancel()
+        reconnectJob = null
         disconnectInternal(notify = false)
 
         val remote: BluetoothDevice = try {
@@ -119,6 +132,9 @@ class AndroidBleService(private val context: Context) : BleService {
     }
 
     override fun disconnect() {
+        userInitiatedDisconnect = true
+        reconnectJob?.cancel()
+        reconnectJob = null
         disconnectInternal(notify = true)
     }
 
@@ -173,6 +189,10 @@ class AndroidBleService(private val context: Context) : BleService {
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
             when (newState) {
                 BluetoothProfile.STATE_CONNECTED -> {
+                    if (g !== gatt) {
+                        try { g.close() } catch (_: SecurityException) {}
+                        return
+                    }
                     log("gatt connected, discovering services")
                     try {
                         g.discoverServices()
@@ -181,17 +201,25 @@ class AndroidBleService(private val context: Context) : BleService {
                 }
                 BluetoothProfile.STATE_DISCONNECTED -> {
                     log("gatt disconnected (status=$status)")
+                    val isCurrent = g === gatt
+                    try { g.close() } catch (_: SecurityException) {}
+                    if (!isCurrent) return
+                    val wasConnected = _connectionState.value is BleConnectionState.Connected
                     rxCharacteristic = null
                     txCharacteristic = null
                     gatt = null
-                    try {
-                        g.close()
-                    } catch (_: SecurityException) {
-                    }
-                    _connectionState.value = if (status == BluetoothGatt.GATT_SUCCESS) {
-                        BleConnectionState.Disconnected()
-                    } else {
-                        BleConnectionState.Failed("Conexão perdida (status $status)")
+                    when {
+                        userInitiatedDisconnect -> {
+                            _connectionState.value = BleConnectionState.Disconnected()
+                        }
+                        wasConnected -> scheduleReconnect()
+                        else -> {
+                            _connectionState.value = if (status == BluetoothGatt.GATT_SUCCESS) {
+                                BleConnectionState.Disconnected()
+                            } else {
+                                BleConnectionState.Failed("Conexão perdida (status $status)")
+                            }
+                        }
                     }
                 }
             }
@@ -199,6 +227,7 @@ class AndroidBleService(private val context: Context) : BleService {
 
         @SuppressLint("MissingPermission")
         override fun onServicesDiscovered(g: BluetoothGatt, status: Int) {
+            if (g !== gatt) return
             if (status != BluetoothGatt.GATT_SUCCESS) {
                 _connectionState.value = BleConnectionState.Failed("Falha ao descobrir serviços")
                 return
@@ -225,6 +254,7 @@ class AndroidBleService(private val context: Context) : BleService {
 
         @SuppressLint("MissingPermission")
         override fun onMtuChanged(g: BluetoothGatt, mtu: Int, status: Int) {
+            if (g !== gatt) return
             negotiatedMtu = if (status == BluetoothGatt.GATT_SUCCESS) mtu else DEFAULT_MTU
             log("mtu negotiated: $negotiatedMtu (status=$status)")
             finalizeConnection(g)
@@ -256,6 +286,42 @@ class AndroidBleService(private val context: Context) : BleService {
         }
     }
 
+    @SuppressLint("MissingPermission")
+    private fun scheduleReconnect() {
+        val device = connectingDevice ?: run {
+            _connectionState.value = BleConnectionState.Disconnected()
+            return
+        }
+        _connectionState.value = BleConnectionState.Connecting(device)
+        reconnectJob?.cancel()
+        reconnectJob = scope.launch {
+            var attempt = 0
+            while (isActive && !userInitiatedDisconnect && gatt == null) {
+                attempt++
+                val backoff = (RECONNECT_BASE_DELAY_MS * attempt)
+                    .coerceAtMost(RECONNECT_MAX_DELAY_MS)
+                log("auto-reconnect attempt $attempt to ${device.id} in ${backoff}ms")
+                delay(backoff)
+                if (userInitiatedDisconnect || !isActive) return@launch
+                val adapter = adapter ?: continue
+                val remote = try {
+                    adapter.getRemoteDevice(device.id)
+                } catch (e: IllegalArgumentException) {
+                    log("auto-reconnect aborted: invalid address ${device.id}")
+                    _connectionState.value =
+                        BleConnectionState.Failed("Endereço inválido: ${device.id}")
+                    return@launch
+                }
+                try {
+                    gatt = remote.connectGatt(context, true, gattCallback)
+                    return@launch
+                } catch (e: SecurityException) {
+                    log("auto-reconnect failed: ${e.message}")
+                }
+            }
+        }
+    }
+
     private fun log(message: String) {
         platformLogInfo(LOG_TAG, message)
     }
@@ -267,6 +333,8 @@ class AndroidBleService(private val context: Context) : BleService {
         const val ATT_HEADER = 3
         const val MIN_CHUNK = 20
         const val WRITE_GAP_MS = 15L
+        const val RECONNECT_BASE_DELAY_MS = 1000L
+        const val RECONNECT_MAX_DELAY_MS = 8000L
         val NUS_SERVICE_UUID: UUID = UUID.fromString("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
         val NUS_RX_CHAR_UUID: UUID = UUID.fromString("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")
         val NUS_TX_CHAR_UUID: UUID = UUID.fromString("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")

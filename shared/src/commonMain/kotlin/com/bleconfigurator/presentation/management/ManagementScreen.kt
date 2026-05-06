@@ -23,6 +23,7 @@ fun ManagementScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val uartPreview by viewModel.uartPreview.collectAsStateWithLifecycle()
+    val zeroCalibrationPreview by viewModel.zeroCalibrationPreview.collectAsStateWithLifecycle()
     val chatState by viewModel.chatState.collectAsStateWithLifecycle()
 
     Scaffold(
@@ -50,9 +51,11 @@ fun ManagementScreen(
             )
             Spacer(modifier = Modifier.height(12.dp))
             AdjustAndDistanceConfigs(
-                adjustValue = state.adjustValue,
+                valorTap = state.valorTap,
+                valorProveta = state.valorProveta,
                 cupDistance = state.cupDistance,
-                onAdjustChange = viewModel::updateAdjustValue,
+                onValorTapChange = viewModel::updateValorTap,
+                onValorProvetaChange = viewModel::updateValorProveta,
                 onCupDistanceChange = viewModel::updateCupDistance
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -71,6 +74,11 @@ fun ManagementScreen(
             ManagerControls(
                 onStart = viewModel::sendManagerStart,
                 onStop = viewModel::sendManagerStop
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            ZeroCalibrationOutput(
+                uartString = zeroCalibrationPreview,
+                onZeroCalibration = viewModel::sendZeroCalibration
             )
             Spacer(modifier = Modifier.height(12.dp))
             ConfigOutput(

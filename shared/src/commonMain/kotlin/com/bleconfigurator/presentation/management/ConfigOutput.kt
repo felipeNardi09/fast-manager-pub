@@ -76,15 +76,6 @@ fun ConfigOutput(
                     color = Color(0xFF66BB6A),
                     modifier = Modifier.weight(1f)
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                TextButton(onClick = onCopy) {
-                    Icon(
-                        imageVector = Icons.Default.ContentCopy,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                        tint = MaterialTheme.colorScheme.onSurface
-                    )
-                }
             }
             Spacer(modifier = Modifier.height(12.dp))
             Row(

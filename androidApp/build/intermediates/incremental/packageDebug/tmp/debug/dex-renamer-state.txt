@@ -1,16 +1,16 @@
-#Mon May 04 16:24:13 BRT 2026
-base.0=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
-base.1=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/1/classes.dex
-base.10=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
-base.11=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeExtDexDebug/classes3.dex
-base.2=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/14/classes.dex
-base.3=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/15/classes.dex
-base.4=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/3/classes.dex
-base.5=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/4/classes.dex
-base.6=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/8/classes.dex
-base.7=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/9/classes.dex
-base.8=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
-base.9=/home/mytapp/Documentos/Trabalho/fast_manager/BLEConfigurator/androidApp/build/intermediates/dex/debug/mergeProjectDexDebug/3/classes.dex
+#Wed May 06 11:28:32 BRT 2026
+base.0=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
+base.1=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/1/classes.dex
+base.10=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
+base.11=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeExtDexDebug/classes3.dex
+base.2=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/14/classes.dex
+base.3=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/15/classes.dex
+base.4=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/3/classes.dex
+base.5=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/4/classes.dex
+base.6=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/8/classes.dex
+base.7=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeLibDexDebug/9/classes.dex
+base.8=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
+base.9=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debug/mergeProjectDexDebug/3/classes.dex
 path.0=classes.dex
 path.1=1/classes.dex
 path.10=classes2.dex

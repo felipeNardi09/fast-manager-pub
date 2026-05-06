@@ -28,10 +28,9 @@ fun VolumeAndMovementConfigs(
             title = "Volume exibido (mL)",
             subtitle = "Volume exibido / referência em mL"
         ) {
-            NumberStepper(
+            NumberInput(
                 value = volumeDisplayed,
-                onDecrement = { if (volumeDisplayed > 0) onVolumeDisplayedChange(volumeDisplayed - 1) },
-                onIncrement = { onVolumeDisplayedChange(volumeDisplayed + 1) }
+                onValueChange = onVolumeDisplayedChange
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -41,10 +40,9 @@ fun VolumeAndMovementConfigs(
             title = "Steps Forward",
             subtitle = "Passos do motor para frente"
         ) {
-            NumberStepper(
+            NumberInput(
                 value = stepsForward,
-                onDecrement = { if (stepsForward > 0) onStepsForwardChange(stepsForward - 1) },
-                onIncrement = { onStepsForwardChange(stepsForward + 1) }
+                onValueChange = onStepsForwardChange
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -54,10 +52,9 @@ fun VolumeAndMovementConfigs(
             title = "Steps Backward",
             subtitle = "Passos do motor para trás / retorno"
         ) {
-            NumberStepper(
+            NumberInput(
                 value = stepsBackward,
-                onDecrement = { if (stepsBackward > 0) onStepsBackwardChange(stepsBackward - 1) },
-                onIncrement = { onStepsBackwardChange(stepsBackward + 1) }
+                onValueChange = onStepsBackwardChange
             )
         }
     }
