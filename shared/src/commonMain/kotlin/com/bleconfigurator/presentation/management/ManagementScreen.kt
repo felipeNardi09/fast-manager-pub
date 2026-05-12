@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bleconfigurator.platform.KeepScreenOn
 import com.bleconfigurator.presentation.components.AppHeader
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -25,6 +26,9 @@ fun ManagementScreen(
     val uartPreview by viewModel.uartPreview.collectAsStateWithLifecycle()
     val zeroCalibrationPreview by viewModel.zeroCalibrationPreview.collectAsStateWithLifecycle()
     val chatState by viewModel.chatState.collectAsStateWithLifecycle()
+    val testManagerState by viewModel.testManagerState.collectAsStateWithLifecycle()
+
+    KeepScreenOn(enabled = testManagerState.isRunning)
 
     Scaffold(
         topBar = { AppHeader(title = "Configuração da torneira", onBack = onBack) }
@@ -86,6 +90,16 @@ fun ManagementScreen(
                 onCopy = { /* TODO: copy to clipboard */ },
                 onLoadCurrent = { /* TODO: load config from device */ },
                 onSendConfig = viewModel::sendConfig
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            TestManager(
+                state = testManagerState,
+                onLiquidChange = viewModel::updateTestManagerLiquid,
+                onFoamChange = viewModel::updateTestManagerFoam,
+                onFoamDecayMinutesChange = viewModel::updateTestManagerFoamDecayMinutes,
+                onFoamMsAfterDecayChange = viewModel::updateTestManagerFoamMsAfterDecay,
+                onIntervalChange = viewModel::updateTestManagerInterval,
+                onToggle = viewModel::toggleTestManager
             )
             Spacer(modifier = Modifier.height(12.dp))
             ChatComponent(state = chatState)

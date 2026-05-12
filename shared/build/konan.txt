@@ -1,1 +1,1 @@
-/home/mytapp/.konan/kotlin-native-prebuilt-linux-x86_64-2.3.21
+/home/felipe/.konan/kotlin-native-prebuilt-linux-x86_64-2.3.21

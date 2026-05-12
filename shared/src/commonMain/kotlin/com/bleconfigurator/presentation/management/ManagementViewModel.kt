@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.bleconfigurator.data.ble.BleConnectionState
 import com.bleconfigurator.data.ble.BleService
 import com.bleconfigurator.platform.platformLogInfo
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -13,6 +15,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
 import kotlin.random.Random
@@ -28,6 +31,15 @@ data class ManagementState(
     val ledColor: String = "FF0000",
     val clientTimeout: Int = 5,
     val useHallPositioning: Boolean = true
+)
+
+data class TestManagerState(
+    val liquid: Int = 500,
+    val foam: Int = 500,
+    val foamDecayMinutes: Int = 30,
+    val foamMsAfterDecay: Int = 500,
+    val intervalSeconds: Int = 5,
+    val isRunning: Boolean = false
 )
 
 class ManagementViewModel(
@@ -52,6 +64,11 @@ class ManagementViewModel(
             started = SharingStarted.Eagerly,
             initialValue = _state.value.toConfigPayload().copy(adjust = 1000).toUartString()
         )
+
+    private val _testManagerState = MutableStateFlow(TestManagerState())
+    val testManagerState: StateFlow<TestManagerState> = _testManagerState.asStateFlow()
+
+    private var testManagerJob: Job? = null
 
     private val _messages = MutableStateFlow<List<ChatMessage>>(emptyList())
 
@@ -120,6 +137,56 @@ class ManagementViewModel(
 //            sendChatMessage(text = INIT_SERVING_MESSAGE, forceSuccess = false)
 //        }
 //    }
+
+    fun updateTestManagerLiquid(value: Int) =
+        _testManagerState.update { it.copy(liquid = value) }
+
+    fun updateTestManagerFoam(value: Int) =
+        _testManagerState.update { it.copy(foam = value) }
+
+    fun updateTestManagerFoamDecayMinutes(value: Int) =
+        _testManagerState.update { it.copy(foamDecayMinutes = value) }
+
+    fun updateTestManagerFoamMsAfterDecay(value: Int) =
+        _testManagerState.update { it.copy(foamMsAfterDecay = value) }
+
+    fun updateTestManagerInterval(value: Int) =
+        _testManagerState.update { it.copy(intervalSeconds = value) }
+
+    fun toggleTestManager() {
+        if (_testManagerState.value.isRunning) {
+            stopTestManager()
+        } else {
+            startTestManager()
+        }
+    }
+
+    private fun startTestManager() {
+        if (testManagerJob?.isActive == true) return
+        _testManagerState.update { it.copy(isRunning = true) }
+        testManagerJob = viewModelScope.launch {
+            while (isActive) {
+                val config = _testManagerState.value
+                val message =
+                    "INIT_SERVING:${config.liquid},${config.foam},${config.foamDecayMinutes},${config.foamMsAfterDecay}&"
+                platformLogInfo(LOG_TAG, "test_manager uart = $message")
+                sendChatMessage(text = message, forceSuccess = false)
+                delay(config.intervalSeconds.coerceAtLeast(1) * 1000L)
+            }
+        }
+    }
+
+    private fun stopTestManager() {
+        testManagerJob?.cancel()
+        testManagerJob = null
+        _testManagerState.update { it.copy(isRunning = false) }
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        testManagerJob?.cancel()
+        testManagerJob = null
+    }
 
     fun sendManagerStart() {
         platformLogInfo(LOG_TAG, "uart = $MANAGER_START_MESSAGE")
