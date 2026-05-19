@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.bleconfigurator.data.ble.BleConnectionState
 import com.bleconfigurator.platform.rememberBluetoothPermissionsLauncher
 import com.bleconfigurator.presentation.components.AppHeader
 import com.bleconfigurator.presentation.components.PrimaryButton
@@ -46,7 +47,7 @@ fun BluetoothScreen(
                 .padding(innerPadding)
                 .padding(16.dp)
         ) {
-            StatusCard(label = state.connectionStatusLabel)
+            StatusCard(label = state.statusLabel)
             Spacer(Modifier.height(12.dp))
 
             state.errorMessage?.let {
@@ -60,15 +61,14 @@ fun BluetoothScreen(
                     if (state.isScanning) viewModel.onStopScan()
                     else requestPermissions()
                 },
-                enabled = !state.isBusy,
                 modifier = Modifier.fillMaxWidth()
             )
 
-            if (state.connectedDeviceId != null) {
+            if (state.connectedCount > 0) {
                 Spacer(Modifier.height(8.dp))
                 SecondaryButton(
-                    text = "DESCONECTAR",
-                    onClick = viewModel::onDisconnect,
+                    text = "DESCONECTAR TODOS",
+                    onClick = viewModel::onDisconnectAll,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -76,7 +76,7 @@ fun BluetoothScreen(
             Spacer(Modifier.height(16.dp))
 
             Text(
-                text = "Dispositivos encontrados",
+                text = "Dispositivos",
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -101,10 +101,16 @@ fun BluetoothScreen(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     items(items = state.devices, key = { it.id }) { device ->
+                        val connState = state.connections[device.id]
+                        val isConnected = connState is BleConnectionState.Connected
+                        val isConnecting = connState is BleConnectionState.Connecting
+                        val canConnect = isConnected || isConnecting || !state.isLimitReached
                         BleDeviceRow(
                             device = device,
-                            isConnected = state.connectedDeviceId == device.id,
-                            onClick = { viewModel.onConnect(device) }
+                            isConnected = isConnected,
+                            isConnecting = isConnecting,
+                            enabled = canConnect,
+                            onClick = { viewModel.onDeviceClick(device) }
                         )
                     }
                 }

@@ -1,16 +1,16 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml:2:13-83
-INJECTED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml:2:13-83
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml:2:13-83
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml:2:13-83
 	package
-		INJECTED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml
+		INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml
 	xmlns:android
-		ADDED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml:2:23-81
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml:2:23-81
 uses-sdk
-INJECTED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml reason: use-sdk injection requested
-INJECTED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml
-INJECTED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml reason: use-sdk injection requested
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml
 	android:targetSdkVersion
-		INJECTED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml
+		INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml
 	android:minSdkVersion
-		INJECTED from /home/felipe/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest18068886143673605838.xml
+		INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest17865078628910994736.xml

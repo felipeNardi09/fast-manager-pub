@@ -15,15 +15,17 @@ class IosBleService : BleService {
     private val _scanResults = MutableStateFlow<List<BleDevice>>(emptyList())
     override val scanResults: StateFlow<List<BleDevice>> = _scanResults.asStateFlow()
 
-    private val _connectionState = MutableStateFlow<BleConnectionState>(BleConnectionState.Idle)
-    override val connectionState: StateFlow<BleConnectionState> = _connectionState.asStateFlow()
+    private val _connections = MutableStateFlow<Map<String, BleConnectionState>>(emptyMap())
+    override val connections: StateFlow<Map<String, BleConnectionState>> = _connections.asStateFlow()
 
-    private val _incomingMessages = MutableSharedFlow<String>(extraBufferCapacity = 32)
-    override val incomingMessages: SharedFlow<String> = _incomingMessages.asSharedFlow()
+    private val _lastError = MutableStateFlow<String?>(null)
+    override val lastError: StateFlow<String?> = _lastError.asStateFlow()
+
+    private val _incomingMessages = MutableSharedFlow<DeviceMessage>(extraBufferCapacity = 32)
+    override val incomingMessages: SharedFlow<DeviceMessage> = _incomingMessages.asSharedFlow()
 
     override fun startScan() {
-        _connectionState.value =
-            BleConnectionState.Failed("BLE no iOS ainda não implementado")
+        _lastError.value = "BLE no iOS ainda não implementado"
     }
 
     override fun stopScan() {
@@ -31,13 +33,22 @@ class IosBleService : BleService {
     }
 
     override fun connect(device: BleDevice) {
-        _connectionState.value =
-            BleConnectionState.Failed("BLE no iOS ainda não implementado")
+        _lastError.value = "BLE no iOS ainda não implementado"
     }
 
-    override fun disconnect() {
-        _connectionState.value = BleConnectionState.Disconnected()
+    override fun disconnect(deviceId: String) {
+        _connections.value = _connections.value - deviceId
+    }
+
+    override fun disconnectAll() {
+        _connections.value = emptyMap()
+    }
+
+    override fun clearError() {
+        _lastError.value = null
     }
 
     override suspend fun send(message: String): Boolean = false
+
+    override suspend fun send(deviceId: String, message: String): Boolean = false
 }

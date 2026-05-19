@@ -4,7 +4,24 @@
             "outputFile": "com.bleconfigurator.android.androidApp-mergeDebugResources-45:/values-fa/values-fa.xml",
             "map": [
                 {
-                    "source": "/home/felipe/.gradle/caches/8.11.1/transforms/5d37cc1da5d8b9b074efdbb4b44b497e/transformed/appcompat-1.7.1/res/values-fa/values-fa.xml",
+                    "source": "/home/mytapp/.gradle/caches/8.11.1/transforms/22515545c91d5e7ee7297c446778d3b2/transformed/core-1.16.0/res/values-fa/values-fa.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,154,256,355,455,556,662,779",
+                        "endColumns": "98,101,98,99,100,105,116,100",
+                        "endOffsets": "149,251,350,450,551,657,774,875"
+                    },
+                    "to": {
+                        "startLines": "31,32,33,34,35,36,37,121",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3003,3102,3204,3303,3403,3504,3610,12269",
+                        "endColumns": "98,101,98,99,100,105,116,100",
+                        "endOffsets": "3097,3199,3298,3398,3499,3605,3722,12365"
+                    }
+                },
+                {
+                    "source": "/home/mytapp/.gradle/caches/8.11.1/transforms/5d37cc1da5d8b9b074efdbb4b44b497e/transformed/appcompat-1.7.1/res/values-fa/values-fa.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -21,24 +38,7 @@
                     }
                 },
                 {
-                    "source": "/home/felipe/.gradle/caches/8.11.1/transforms/616d11926103911bfd4baf6d11a2606d/transformed/ui/res/values-fa/values-fa.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "105,205,292,371,465,563,649,731,822,907,990,1071,1153,1227,1311,1386,1460,1532,1607,1675",
-                        "endColumns": "99,86,78,93,97,85,81,90,84,82,80,81,73,83,74,73,71,74,67,116",
-                        "endOffsets": "200,287,366,460,558,644,726,817,902,985,1066,1148,1222,1306,1381,1455,1527,1602,1670,1787"
-                    },
-                    "to": {
-                        "startLines": "30,38,39,40,41,42,43,44,111,112,113,114,116,117,118,119,120,122,123,124",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "2903,3727,3814,3893,3987,4085,4171,4253,11477,11562,11645,11726,11890,11964,12048,12123,12197,12370,12445,12513",
-                        "endColumns": "99,86,78,93,97,85,81,90,84,82,80,81,73,83,74,73,71,74,67,116",
-                        "endOffsets": "2998,3809,3888,3982,4080,4166,4248,4339,11557,11640,11721,11803,11959,12043,12118,12192,12264,12440,12508,12625"
-                    }
-                },
-                {
-                    "source": "/home/felipe/.gradle/caches/8.11.1/transforms/dd59b29f4c70df66d767c4fb9afcc2ae/transformed/material3/res/values-fa/values-fa.xml",
+                    "source": "/home/mytapp/.gradle/caches/8.11.1/transforms/dd59b29f4c70df66d767c4fb9afcc2ae/transformed/material3/res/values-fa/values-fa.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -55,7 +55,24 @@
                     }
                 },
                 {
-                    "source": "/home/felipe/.gradle/caches/8.11.1/transforms/a32f34632667c9c52b9339096bf9e334/transformed/foundation/res/values-fa/values-fa.xml",
+                    "source": "/home/mytapp/.gradle/caches/8.11.1/transforms/616d11926103911bfd4baf6d11a2606d/transformed/ui/res/values-fa/values-fa.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "105,205,292,371,465,563,649,731,822,907,990,1071,1153,1227,1311,1386,1460,1532,1607,1675",
+                        "endColumns": "99,86,78,93,97,85,81,90,84,82,80,81,73,83,74,73,71,74,67,116",
+                        "endOffsets": "200,287,366,460,558,644,726,817,902,985,1066,1148,1222,1306,1381,1455,1527,1602,1670,1787"
+                    },
+                    "to": {
+                        "startLines": "30,38,39,40,41,42,43,44,111,112,113,114,116,117,118,119,120,122,123,124",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "2903,3727,3814,3893,3987,4085,4171,4253,11477,11562,11645,11726,11890,11964,12048,12123,12197,12370,12445,12513",
+                        "endColumns": "99,86,78,93,97,85,81,90,84,82,80,81,73,83,74,73,71,74,67,116",
+                        "endOffsets": "2998,3809,3888,3982,4080,4166,4248,4339,11557,11640,11721,11803,11959,12043,12118,12192,12264,12440,12508,12625"
+                    }
+                },
+                {
+                    "source": "/home/mytapp/.gradle/caches/8.11.1/transforms/a32f34632667c9c52b9339096bf9e334/transformed/foundation/res/values-fa/values-fa.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",
@@ -69,23 +86,6 @@
                         "startOffsets": "2795,12630,12719",
                         "endColumns": "107,88,88",
                         "endOffsets": "2898,12714,12803"
-                    }
-                },
-                {
-                    "source": "/home/felipe/.gradle/caches/8.11.1/transforms/22515545c91d5e7ee7297c446778d3b2/transformed/core-1.16.0/res/values-fa/values-fa.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,154,256,355,455,556,662,779",
-                        "endColumns": "98,101,98,99,100,105,116,100",
-                        "endOffsets": "149,251,350,450,551,657,774,875"
-                    },
-                    "to": {
-                        "startLines": "31,32,33,34,35,36,37,121",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3003,3102,3204,3303,3403,3504,3610,12269",
-                        "endColumns": "98,101,98,99,100,105,116,100",
-                        "endOffsets": "3097,3199,3298,3398,3499,3605,3722,12365"
                     }
                 }
             ]

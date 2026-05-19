@@ -15,9 +15,11 @@ data class BluetoothUiState(
     val devices: List<BleDevice> = emptyList(),
     val isScanning: Boolean = false,
     val scanButtonLabel: String = "INICIAR BUSCA",
-    val connectionStatusLabel: String = "Desconectado",
-    val connectedDeviceId: String? = null,
-    val isBusy: Boolean = false,
+    val connections: Map<String, BleConnectionState> = emptyMap(),
+    val connectedCount: Int = 0,
+    val maxConnections: Int = BleService.MAX_CONNECTIONS,
+    val statusLabel: String = "Nenhum dispositivo conectado",
+    val isLimitReached: Boolean = false,
     val errorMessage: String? = null
 )
 
@@ -30,18 +32,49 @@ class BluetoothViewModel(
     val uiState: StateFlow<BluetoothUiState> = combine(
         bleService.isScanning,
         bleService.scanResults,
-        bleService.connectionState,
+        bleService.connections,
+        bleService.lastError,
         _permissionError
-    ) { scanning, results, connection, permissionError ->
+    ) { scanning, scanResults, connections, serviceError, permissionError ->
+        val connectedCount = connections.count { it.value is BleConnectionState.Connected }
+        val connectingCount = connections.count { it.value is BleConnectionState.Connecting }
+        val activeCount = connectedCount + connectingCount
+        val limitReached = activeCount >= BleService.MAX_CONNECTIONS
+
+        val knownById = scanResults.associateBy { it.id }.toMutableMap()
+        connections.forEach { (id, state) ->
+            if (id !in knownById) {
+                val device = when (state) {
+                    is BleConnectionState.Connected -> state.device
+                    is BleConnectionState.Connecting -> state.device
+                    else -> BleDevice(id = id, name = null)
+                }
+                knownById[id] = device
+            }
+        }
+        val merged = knownById.values
+            .sortedWith(
+                compareByDescending<BleDevice> { connections[it.id] is BleConnectionState.Connected }
+                    .thenByDescending { connections[it.id] is BleConnectionState.Connecting }
+                    .thenByDescending { it.rssi ?: Int.MIN_VALUE }
+            )
+            .filter { device ->
+                val state = connections[device.id]
+                !device.name.isNullOrBlank() ||
+                    state is BleConnectionState.Connected ||
+                    state is BleConnectionState.Connecting
+            }
+
         BluetoothUiState(
-            devices = results.filter { !it.name.isNullOrBlank() },
+            devices = merged,
             isScanning = scanning,
             scanButtonLabel = if (scanning) "PARAR BUSCA" else "INICIAR BUSCA",
-            connectionStatusLabel = connection.toLabel(),
-            connectedDeviceId = (connection as? BleConnectionState.Connected)?.device?.id,
-            isBusy = connection is BleConnectionState.Connecting,
-            errorMessage = permissionError
-                ?: (connection as? BleConnectionState.Failed)?.message
+            connections = connections,
+            connectedCount = connectedCount,
+            maxConnections = BleService.MAX_CONNECTIONS,
+            statusLabel = buildStatusLabel(connectedCount, connectingCount),
+            isLimitReached = limitReached,
+            errorMessage = permissionError ?: serviceError
         )
     }.stateIn(
         scope = viewModelScope,
@@ -51,6 +84,7 @@ class BluetoothViewModel(
 
     fun onStartScan() {
         _permissionError.value = null
+        bleService.clearError()
         bleService.startScan()
     }
 
@@ -63,12 +97,28 @@ class BluetoothViewModel(
             "Permissão Bluetooth negada. Conceda em Ajustes > Apps > Fast Manager."
     }
 
-    fun onConnect(device: BleDevice) {
-        bleService.connect(device)
+    fun onDeviceClick(device: BleDevice) {
+        when (bleService.connections.value[device.id]) {
+            is BleConnectionState.Connected,
+            is BleConnectionState.Connecting -> bleService.disconnect(device.id)
+            else -> {
+                bleService.clearError()
+                bleService.connect(device)
+            }
+        }
     }
 
-    fun onDisconnect() {
-        bleService.disconnect()
+    fun onDisconnect(deviceId: String) {
+        bleService.disconnect(deviceId)
+    }
+
+    fun onDisconnectAll() {
+        bleService.disconnectAll()
+    }
+
+    fun onDismissError() {
+        _permissionError.value = null
+        bleService.clearError()
     }
 
     override fun onCleared() {
@@ -76,11 +126,12 @@ class BluetoothViewModel(
         super.onCleared()
     }
 
-    private fun BleConnectionState.toLabel(): String = when (this) {
-        BleConnectionState.Idle -> "Desconectado"
-        is BleConnectionState.Connecting -> "Conectando a ${device.displayName}..."
-        is BleConnectionState.Connected -> "Conectado a ${device.displayName}"
-        is BleConnectionState.Disconnected -> reason?.let { "Desconectado: $it" } ?: "Desconectado"
-        is BleConnectionState.Failed -> "Erro: $message"
+    private fun buildStatusLabel(connected: Int, connecting: Int): String {
+        val max = BleService.MAX_CONNECTIONS
+        return when {
+            connected == 0 && connecting == 0 -> "Nenhum dispositivo conectado (0/$max)"
+            connecting > 0 -> "$connected/$max conectado(s) · $connecting conectando..."
+            else -> "$connected/$max conectado(s)"
+        }
     }
 }

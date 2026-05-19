@@ -31,11 +31,16 @@ import com.bleconfigurator.data.ble.BleDevice
 fun BleDeviceRow(
     device: BleDevice,
     isConnected: Boolean,
+    isConnecting: Boolean = false,
+    enabled: Boolean = true,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val alpha = if (enabled) 1f else 0.45f
     Surface(
-        modifier = modifier.fillMaxWidth().clickable(onClick = onClick),
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled, onClick = onClick),
         color = MaterialTheme.colorScheme.surfaceVariant,
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -44,9 +49,13 @@ fun BleDeviceRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = if (isConnected) Icons.Default.BluetoothConnected else Icons.Default.Bluetooth,
+                imageVector = if (isConnected || isConnecting) Icons.Default.BluetoothConnected else Icons.Default.Bluetooth,
                 contentDescription = null,
-                tint = if (isConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+                tint = when {
+                    isConnected -> MaterialTheme.colorScheme.primary
+                    isConnecting -> MaterialTheme.colorScheme.primary.copy(alpha = 0.7f)
+                    else -> MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
+                },
                 modifier = Modifier.size(24.dp)
             )
             Spacer(modifier = Modifier.width(12.dp))
@@ -54,12 +63,16 @@ fun BleDeviceRow(
                 Text(
                     text = device.displayName,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha)
                 )
                 Text(
-                    text = device.id,
+                    text = when {
+                        isConnected -> "Conectado · ${device.id}"
+                        isConnecting -> "Conectando... · ${device.id}"
+                        else -> device.id
+                    },
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f * alpha)
                 )
             }
             device.rssi?.let { rssi ->
@@ -67,7 +80,7 @@ fun BleDeviceRow(
                 Text(
                     text = "${rssi} dBm",
                     fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f * alpha)
                 )
             }
         }

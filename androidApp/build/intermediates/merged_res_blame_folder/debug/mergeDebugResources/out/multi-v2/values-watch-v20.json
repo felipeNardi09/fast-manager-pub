@@ -4,7 +4,7 @@
             "outputFile": "com.bleconfigurator.android.androidApp-mergeDebugResources-45:/values-watch-v20/values-watch-v20.xml",
             "map": [
                 {
-                    "source": "/home/felipe/.gradle/caches/8.11.1/transforms/5d37cc1da5d8b9b074efdbb4b44b497e/transformed/appcompat-1.7.1/res/values-watch-v20/values-watch-v20.xml",
+                    "source": "/home/mytapp/.gradle/caches/8.11.1/transforms/5d37cc1da5d8b9b074efdbb4b44b497e/transformed/appcompat-1.7.1/res/values-watch-v20/values-watch-v20.xml",
                     "from": {
                         "startLines": "2,5,8",
                         "startColumns": "4,4,4",

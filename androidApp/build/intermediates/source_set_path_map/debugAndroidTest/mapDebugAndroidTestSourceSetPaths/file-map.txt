@@ -1,4 +1,4 @@
-com.bleconfigurator.android.test.androidApp-androidTest-0 /home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/generated/res/resValues/androidTest/debug
-com.bleconfigurator.android.test.androidApp-mergeDebugAndroidTestResources-1 /home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
-com.bleconfigurator.android.test.androidApp-mergeDebugAndroidTestResources-2 /home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
-com.bleconfigurator.android.test.androidApp-debugAndroidTest-3 /home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources
+com.bleconfigurator.android.test.androidApp-androidTest-0 /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/generated/res/resValues/androidTest/debug
+com.bleconfigurator.android.test.androidApp-mergeDebugAndroidTestResources-1 /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+com.bleconfigurator.android.test.androidApp-mergeDebugAndroidTestResources-2 /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+com.bleconfigurator.android.test.androidApp-debugAndroidTest-3 /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources

@@ -3,32 +3,32 @@
 3    package="com.bleconfigurator.android.test" >
 4
 5    <uses-sdk
-5-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:5:5-74
+5-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:5:5-74
 6        android:minSdkVersion="26"
-6-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:5:15-41
+6-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:5:15-41
 7        android:targetSdkVersion="35" />
-7-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:5:42-71
+7-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:5:42-71
 8
 9    <instrumentation
-9-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:11:5-15:77
+9-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:11:5-15:77
 10        android:name="android.test.InstrumentationTestRunner"
-10-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:11:22-75
+10-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:11:22-75
 11        android:functionalTest="false"
-11-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:14:22-52
+11-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:14:22-52
 12        android:handleProfiling="false"
-12-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:13:22-53
+12-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:13:22-53
 13        android:label="Tests for com.bleconfigurator.android"
-13-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:15:22-75
+13-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:15:22-75
 14        android:targetPackage="com.bleconfigurator.android" />
-14-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:12:22-73
+14-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:12:22-73
 15
 16    <application
-16-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:7:5-9:19
+16-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:7:5-9:19
 17        android:debuggable="true"
 18        android:extractNativeLibs="false" >
 19        <uses-library android:name="android.test.runner" />
-19-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:8:9-60
-19-->/home/felipe/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest5613279637556523724.xml:8:23-57
+19-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:8:9-60
+19-->/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/tmp/manifest/androidTest/debug/tempFile1ProcessTestManifest7538403830404370769.xml:8:23-57
 20    </application>
 21
 22</manifest>
