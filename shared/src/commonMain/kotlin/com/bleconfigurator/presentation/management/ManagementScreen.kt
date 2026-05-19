@@ -34,6 +34,7 @@ fun ManagementScreen(
     val deviceTabs by viewModel.deviceTabs.collectAsStateWithLifecycle()
     val selectedDeviceId by viewModel.selectedDeviceId.collectAsStateWithLifecycle()
     val anyTestRunning by viewModel.anyTestRunning.collectAsStateWithLifecycle()
+    val selectedRssi by viewModel.selectedDeviceRssi.collectAsStateWithLifecycle()
 
     KeepScreenOn(enabled = anyTestRunning)
 
@@ -52,6 +53,11 @@ fun ManagementScreen(
                     onSelectDevice = viewModel::selectDevice,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
                 )
+                ConnectionQualityIndicator(
+                    rssi = selectedRssi,
+                    modifier = Modifier.padding(horizontal = 16.dp)
+                )
+                Spacer(modifier = Modifier.height(12.dp))
             }
 
             if (deviceTabs.isEmpty()) {
@@ -124,6 +130,8 @@ fun ManagementScreen(
                         onIntervalChange = viewModel::updateTestManagerInterval,
                         onToggle = viewModel::toggleTestManager
                     )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    BuscarConfiguracaoButton(onClick = viewModel::sendGetConfig)
                     Spacer(modifier = Modifier.height(12.dp))
                     ChatComponent(state = chatState)
                     Spacer(modifier = Modifier.height(16.dp))

@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-38:12
-INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-38:12
-INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-38:12
-INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-38:12
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-40:12
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-40:12
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-40:12
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:2:1-40:12
 MERGED from [:shared] /home/mytapp/Documentos/Trabalho/fast_manager_app/shared/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml:2:1-7:12
 MERGED from [org.jetbrains.compose.components:components-resources-android:1.10.3] /home/mytapp/.gradle/caches/8.11.1/transforms/c4af92674ceece4c0bfd8280a16a8b18/transformed/library-release/AndroidManifest.xml:2:1-16:12
 MERGED from [io.insert-koin:koin-compose-viewmodel-navigation-android:4.2.0] /home/mytapp/.gradle/caches/8.11.1/transforms/9ea462fff505c5dd03b7a97dd7f1bf8f/transformed/koin-compose-viewmodel-navigation-release/AndroidManifest.xml:2:1-7:12
@@ -107,33 +107,37 @@ uses-permission#android.permission.BLUETOOTH_CONNECT
 ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:7:5-76
 	android:name
 		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:7:22-73
+uses-permission#android.permission.POST_NOTIFICATIONS
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:9:5-77
+	android:name
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:9:22-74
 uses-permission#android.permission.BLUETOOTH
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:9:5-11:38
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:11:5-13:38
 	android:maxSdkVersion
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:11:9-35
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:13:9-35
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:10:9-52
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:12:9-52
 uses-permission#android.permission.BLUETOOTH_ADMIN
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:12:5-14:38
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:14:5-16:38
 	android:maxSdkVersion
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:14:9-35
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:16:9-35
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:13:9-58
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:15:9-58
 uses-permission#android.permission.ACCESS_FINE_LOCATION
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:15:5-17:38
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:17:5-19:38
 	android:maxSdkVersion
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:17:9-35
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:19:9-35
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:16:9-63
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:18:9-63
 uses-feature#android.hardware.bluetooth_le
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:19:5-21:35
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:21:5-23:35
 	android:required
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:21:9-32
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:23:9-32
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:20:9-53
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:22:9-53
 application
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:23:5-36:19
-INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:23:5-36:19
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:25:5-38:19
+INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:25:5-38:19
 MERGED from [org.jetbrains.compose.components:components-resources-android:1.10.3] /home/mytapp/.gradle/caches/8.11.1/transforms/c4af92674ceece4c0bfd8280a16a8b18/transformed/library-release/AndroidManifest.xml:7:5-14:19
 MERGED from [org.jetbrains.compose.components:components-resources-android:1.10.3] /home/mytapp/.gradle/caches/8.11.1/transforms/c4af92674ceece4c0bfd8280a16a8b18/transformed/library-release/AndroidManifest.xml:7:5-14:19
 MERGED from [androidx.window:window:1.5.0] /home/mytapp/.gradle/caches/8.11.1/transforms/11f221aea6c921f9492361d82ae5d28d/transformed/window-1.5.0/AndroidManifest.xml:22:5-29:19
@@ -155,29 +159,29 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] /home/mytapp/.gradle/caches
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.16.0] /home/mytapp/.gradle/caches/8.11.1/transforms/22515545c91d5e7ee7297c446778d3b2/transformed/core-1.16.0/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:27:9-35
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:29:9-35
 	android:label
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:25:9-41
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:27:9-41
 	android:allowBackup
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:26:9-35
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:28:9-35
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:24:9-43
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:26:9-43
 activity#com.bleconfigurator.android.MainActivity
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:28:9-35:20
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:30:9-37:20
 	android:exported
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:30:13-36
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:32:13-36
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:29:13-41
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:31:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:31:13-34:29
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:33:13-36:29
 action#android.intent.action.MAIN
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:32:17-69
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:34:17-69
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:32:25-66
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:34:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:33:17-77
+ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:35:17-77
 	android:name
-		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:33:27-74
+		ADDED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml:35:27-74
 uses-sdk
 INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/src/androidMain/AndroidManifest.xml

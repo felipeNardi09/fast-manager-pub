@@ -12,6 +12,7 @@ import android.bluetooth.BluetoothProfile
 import android.bluetooth.le.ScanCallback
 import android.bluetooth.le.ScanResult
 import android.content.Context
+import com.bleconfigurator.platform.DisconnectNotifier
 import com.bleconfigurator.platform.platformLogInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +30,10 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-class AndroidBleService(private val context: Context) : BleService {
+class AndroidBleService(
+    private val context: Context,
+    private val disconnectNotifier: DisconnectNotifier
+) : BleService {
 
     private val bluetoothManager: BluetoothManager? =
         context.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
@@ -43,6 +47,16 @@ class AndroidBleService(private val context: Context) : BleService {
 
     private val _connections = MutableStateFlow<Map<String, BleConnectionState>>(emptyMap())
     override val connections: StateFlow<Map<String, BleConnectionState>> = _connections.asStateFlow()
+
+    private val _rssiByDevice = MutableStateFlow<Map<String, Int>>(emptyMap())
+    override val rssiByDevice: StateFlow<Map<String, Int>> = _rssiByDevice.asStateFlow()
+
+    private val _simulateDisconnect = MutableStateFlow(false)
+    override val simulateDisconnect: StateFlow<Boolean> = _simulateDisconnect.asStateFlow()
+
+    override fun setSimulateDisconnect(enabled: Boolean) {
+        _simulateDisconnect.value = enabled
+    }
 
     private val _lastError = MutableStateFlow<String?>(null)
     override val lastError: StateFlow<String?> = _lastError.asStateFlow()
@@ -60,6 +74,7 @@ class AndroidBleService(private val context: Context) : BleService {
         var negotiatedMtu: Int = DEFAULT_MTU
         @Volatile var userInitiatedDisconnect: Boolean = false
         var reconnectJob: Job? = null
+        var rssiPollJob: Job? = null
     }
 
     private val scanCallback = object : ScanCallback() {
@@ -125,14 +140,6 @@ class AndroidBleService(private val context: Context) : BleService {
             tearDown(existing, notify = false)
         }
 
-        val connectedCount = _connections.value.count { it.value is BleConnectionState.Connected }
-        val connectingCount = _connections.value.count { it.value is BleConnectionState.Connecting }
-        if (connectedCount + connectingCount >= BleService.MAX_CONNECTIONS) {
-            _lastError.value =
-                "Limite de ${BleService.MAX_CONNECTIONS} conexões atingido. Desconecte um dispositivo antes."
-            return
-        }
-
         val remote: BluetoothDevice = try {
             adapter.getRemoteDevice(device.id)
         } catch (e: IllegalArgumentException) {
@@ -173,6 +180,9 @@ class AndroidBleService(private val context: Context) : BleService {
 
     @SuppressLint("MissingPermission")
     private fun tearDown(conn: ActiveConnection, notify: Boolean) {
+        conn.rssiPollJob?.cancel()
+        conn.rssiPollJob = null
+        _rssiByDevice.update { it - conn.device.id }
         val current = conn.gatt
         conn.gatt = null
         conn.rxCharacteristic = null
@@ -258,11 +268,17 @@ class AndroidBleService(private val context: Context) : BleService {
                     conn.rxCharacteristic = null
                     conn.txCharacteristic = null
                     conn.gatt = null
+                    conn.rssiPollJob?.cancel()
+                    conn.rssiPollJob = null
+                    _rssiByDevice.update { it - conn.device.id }
                     when {
                         conn.userInitiatedDisconnect -> {
                             updateState(conn.device.id, BleConnectionState.Disconnected())
                         }
-                        wasConnected -> scheduleReconnect(conn)
+                        wasConnected -> {
+                            disconnectNotifier.notifyDisconnected(conn.device.id, conn.device.name)
+                            scheduleReconnect(conn)
+                        }
                         else -> {
                             updateState(
                                 conn.device.id,
@@ -323,6 +339,12 @@ class AndroidBleService(private val context: Context) : BleService {
                 _incomingMessages.tryEmit(DeviceMessage(conn.device.id, String(bytes)))
             }
         }
+
+        override fun onReadRemoteRssi(g: BluetoothGatt, rssi: Int, status: Int) {
+            if (g !== conn.gatt) return
+            if (status != BluetoothGatt.GATT_SUCCESS) return
+            _rssiByDevice.update { it + (conn.device.id to rssi) }
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -340,6 +362,41 @@ class AndroidBleService(private val context: Context) : BleService {
             }
         }
         updateState(conn.device.id, BleConnectionState.Connected(conn.device))
+        startRssiPolling(conn)
+        maybeScheduleSimulatedDisconnect(conn)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun maybeScheduleSimulatedDisconnect(conn: ActiveConnection) {
+        if (!_simulateDisconnect.value) return
+        scope.launch {
+            delay(SIMULATED_DISCONNECT_DELAY_MS)
+            if (active[conn.device.id] !== conn) return@launch
+            if (_connections.value[conn.device.id] !is BleConnectionState.Connected) return@launch
+            if (conn.userInitiatedDisconnect) return@launch
+            log("simulating unexpected disconnect for ${conn.device.id}")
+            try {
+                conn.gatt?.disconnect()
+            } catch (_: SecurityException) {
+            }
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun startRssiPolling(conn: ActiveConnection) {
+        conn.rssiPollJob?.cancel()
+        conn.rssiPollJob = scope.launch {
+            while (isActive) {
+                val gatt = conn.gatt ?: break
+                if (_connections.value[conn.device.id] !is BleConnectionState.Connected) break
+                try {
+                    gatt.readRemoteRssi()
+                } catch (_: SecurityException) {
+                    break
+                }
+                delay(RSSI_POLL_INTERVAL_MS)
+            }
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -398,6 +455,8 @@ class AndroidBleService(private val context: Context) : BleService {
         const val WRITE_GAP_MS = 15L
         const val RECONNECT_BASE_DELAY_MS = 1000L
         const val RECONNECT_MAX_DELAY_MS = 8000L
+        const val RSSI_POLL_INTERVAL_MS = 2000L
+        const val SIMULATED_DISCONNECT_DELAY_MS = 5_000L
         val NUS_SERVICE_UUID: UUID = UUID.fromString("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
         val NUS_RX_CHAR_UUID: UUID = UUID.fromString("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")
         val NUS_TX_CHAR_UUID: UUID = UUID.fromString("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")

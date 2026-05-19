@@ -14,19 +14,29 @@ actual fun rememberBluetoothPermissionsLauncher(
 ): () -> Unit {
     val callback = rememberUpdatedState(onResult)
     val permissions = remember {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            arrayOf(
+        val base = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            listOf(
                 Manifest.permission.BLUETOOTH_SCAN,
                 Manifest.permission.BLUETOOTH_CONNECT
             )
         } else {
-            arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+            listOf(Manifest.permission.ACCESS_FINE_LOCATION)
         }
+        val withNotifications = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            base + Manifest.permission.POST_NOTIFICATIONS
+        } else {
+            base
+        }
+        withNotifications.toTypedArray()
     }
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions()
     ) { results ->
-        callback.value(results.values.all { it })
+        val bluetoothGranted = results
+            .filterKeys { it != Manifest.permission.POST_NOTIFICATIONS }
+            .values
+            .all { it }
+        callback.value(bluetoothGranted)
     }
     return remember(launcher, permissions) {
         { launcher.launch(permissions) }

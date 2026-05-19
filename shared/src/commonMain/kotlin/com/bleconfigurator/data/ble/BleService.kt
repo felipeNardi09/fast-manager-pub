@@ -7,6 +7,7 @@ interface BleService {
     val isScanning: StateFlow<Boolean>
     val scanResults: StateFlow<List<BleDevice>>
     val connections: StateFlow<Map<String, BleConnectionState>>
+    val rssiByDevice: StateFlow<Map<String, Int>>
     val lastError: StateFlow<String?>
     val incomingMessages: SharedFlow<DeviceMessage>
 
@@ -19,7 +20,6 @@ interface BleService {
     suspend fun send(message: String): Boolean
     suspend fun send(deviceId: String, message: String): Boolean
 
-    companion object {
-        const val MAX_CONNECTIONS = 6
-    }
+    fun setSimulateDisconnect(enabled: Boolean)
+    val simulateDisconnect: StateFlow<Boolean>
 }

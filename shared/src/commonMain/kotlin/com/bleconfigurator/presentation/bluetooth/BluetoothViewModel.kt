@@ -17,10 +17,10 @@ data class BluetoothUiState(
     val scanButtonLabel: String = "INICIAR BUSCA",
     val connections: Map<String, BleConnectionState> = emptyMap(),
     val connectedCount: Int = 0,
-    val maxConnections: Int = BleService.MAX_CONNECTIONS,
     val statusLabel: String = "Nenhum dispositivo conectado",
-    val isLimitReached: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val nameFilter: String = "",
+    val totalDeviceCount: Int = 0
 )
 
 class BluetoothViewModel(
@@ -28,18 +28,27 @@ class BluetoothViewModel(
 ) : ViewModel() {
 
     private val _permissionError = MutableStateFlow<String?>(null)
+    private val _nameFilter = MutableStateFlow("")
 
     val uiState: StateFlow<BluetoothUiState> = combine(
         bleService.isScanning,
         bleService.scanResults,
         bleService.connections,
         bleService.lastError,
-        _permissionError
-    ) { scanning, scanResults, connections, serviceError, permissionError ->
+        _permissionError,
+        _nameFilter
+    ) { values ->
+        @Suppress("UNCHECKED_CAST")
+        val scanning = values[0] as Boolean
+        @Suppress("UNCHECKED_CAST")
+        val scanResults = values[1] as List<BleDevice>
+        @Suppress("UNCHECKED_CAST")
+        val connections = values[2] as Map<String, BleConnectionState>
+        val serviceError = values[3] as String?
+        val permissionError = values[4] as String?
+        val filter = (values[5] as String).trim()
         val connectedCount = connections.count { it.value is BleConnectionState.Connected }
         val connectingCount = connections.count { it.value is BleConnectionState.Connecting }
-        val activeCount = connectedCount + connectingCount
-        val limitReached = activeCount >= BleService.MAX_CONNECTIONS
 
         val knownById = scanResults.associateBy { it.id }.toMutableMap()
         connections.forEach { (id, state) ->
@@ -52,7 +61,7 @@ class BluetoothViewModel(
                 knownById[id] = device
             }
         }
-        val merged = knownById.values
+        val visible = knownById.values
             .sortedWith(
                 compareByDescending<BleDevice> { connections[it.id] is BleConnectionState.Connected }
                     .thenByDescending { connections[it.id] is BleConnectionState.Connecting }
@@ -64,6 +73,7 @@ class BluetoothViewModel(
                     state is BleConnectionState.Connected ||
                     state is BleConnectionState.Connecting
             }
+        val merged = if (filter.isEmpty()) visible else visible.filter { matchesFilter(it, filter) }
 
         BluetoothUiState(
             devices = merged,
@@ -71,10 +81,10 @@ class BluetoothViewModel(
             scanButtonLabel = if (scanning) "PARAR BUSCA" else "INICIAR BUSCA",
             connections = connections,
             connectedCount = connectedCount,
-            maxConnections = BleService.MAX_CONNECTIONS,
             statusLabel = buildStatusLabel(connectedCount, connectingCount),
-            isLimitReached = limitReached,
-            errorMessage = permissionError ?: serviceError
+            errorMessage = permissionError ?: serviceError,
+            nameFilter = filter,
+            totalDeviceCount = visible.size
         )
     }.stateIn(
         scope = viewModelScope,
@@ -121,17 +131,32 @@ class BluetoothViewModel(
         bleService.clearError()
     }
 
+    fun onNameFilterChange(value: String) {
+        _nameFilter.value = value
+    }
+
+    val simulateDisconnect: StateFlow<Boolean> = bleService.simulateDisconnect
+
+    fun onToggleSimulateDisconnect(enabled: Boolean) {
+        bleService.setSimulateDisconnect(enabled)
+    }
+
     override fun onCleared() {
         if (bleService.isScanning.value) bleService.stopScan()
         super.onCleared()
     }
 
+    private fun matchesFilter(device: BleDevice, query: String): Boolean {
+        val q = query.lowercase()
+        return device.displayName.lowercase().contains(q) ||
+            device.id.lowercase().contains(q)
+    }
+
     private fun buildStatusLabel(connected: Int, connecting: Int): String {
-        val max = BleService.MAX_CONNECTIONS
         return when {
-            connected == 0 && connecting == 0 -> "Nenhum dispositivo conectado (0/$max)"
-            connecting > 0 -> "$connected/$max conectado(s) · $connecting conectando..."
-            else -> "$connected/$max conectado(s)"
+            connected == 0 && connecting == 0 -> "Nenhum dispositivo conectado"
+            connecting > 0 -> "$connected conectado(s) · $connecting conectando..."
+            else -> "$connected conectado(s)"
         }
     }
 }

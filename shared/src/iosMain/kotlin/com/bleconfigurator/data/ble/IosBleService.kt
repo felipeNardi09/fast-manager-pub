@@ -18,6 +18,9 @@ class IosBleService : BleService {
     private val _connections = MutableStateFlow<Map<String, BleConnectionState>>(emptyMap())
     override val connections: StateFlow<Map<String, BleConnectionState>> = _connections.asStateFlow()
 
+    private val _rssiByDevice = MutableStateFlow<Map<String, Int>>(emptyMap())
+    override val rssiByDevice: StateFlow<Map<String, Int>> = _rssiByDevice.asStateFlow()
+
     private val _lastError = MutableStateFlow<String?>(null)
     override val lastError: StateFlow<String?> = _lastError.asStateFlow()
 
@@ -51,4 +54,11 @@ class IosBleService : BleService {
     override suspend fun send(message: String): Boolean = false
 
     override suspend fun send(deviceId: String, message: String): Boolean = false
+
+    private val _simulateDisconnect = MutableStateFlow(false)
+    override val simulateDisconnect: StateFlow<Boolean> = _simulateDisconnect.asStateFlow()
+
+    override fun setSimulateDisconnect(enabled: Boolean) {
+        _simulateDisconnect.value = enabled
+    }
 }

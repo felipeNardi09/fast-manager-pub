@@ -136,6 +136,16 @@ class ManagementViewModel(
         .map { it.values.any { state -> state.isRunning } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
+    val selectedDeviceRssi: StateFlow<Int?> = combine(
+        bleService.rssiByDevice,
+        bleService.connections,
+        _selectedDeviceId
+    ) { rssiMap, connections, id ->
+        if (id == null) return@combine null
+        if (connections[id] !is BleConnectionState.Connected) return@combine null
+        rssiMap[id]
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     init {
         viewModelScope.launch {
             bleService.incomingMessages.collect { msg ->
@@ -206,6 +216,12 @@ class ManagementViewModel(
         val deviceId = _selectedDeviceId.value ?: return
         platformLogInfo(LOG_TAG, "uart = $MANAGER_STOP_MESSAGE")
         viewModelScope.launch { sendToDevice(deviceId, MANAGER_STOP_MESSAGE) }
+    }
+
+    fun sendGetConfig() {
+        val deviceId = _selectedDeviceId.value ?: return
+        platformLogInfo(LOG_TAG, "uart = $GET_CONFIG_MESSAGE")
+        viewModelScope.launch { sendToDevice(deviceId, GET_CONFIG_MESSAGE) }
     }
 
     fun updateTestManagerLiquid(value: Int) = updateTestState { it.copy(liquid = value) }
@@ -334,6 +350,7 @@ class ManagementViewModel(
         const val LOG_TAG = "ManagementConfig"
         const val MANAGER_START_MESSAGE = "MANAGER_START&"
         const val MANAGER_STOP_MESSAGE = "MANAGER_STOP&"
+        const val GET_CONFIG_MESSAGE = "GET_CONFIG&"
         const val CONFIG_STORE_KEY = "management_states_by_device"
     }
 }
