@@ -3,6 +3,11 @@
 # Learn more about .gitignore:
 #     https://www.atlassian.com/git/tutorials/saving-changes/gitignore
 
+# Gradle / build output
+.gradle/
+build/
+*.apk
+
 # Node artifact files
 node_modules/
 dist/

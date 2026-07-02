@@ -1,4 +1,0 @@
-#Wed May 13 16:10:14 BRT 2026
-base.0=/home/mytapp/Documentos/Trabalho/fast_manager_app/androidApp/build/intermediates/dex/debugAndroidTest/mergeProjectDexDebugAndroidTest/0/classes.dex
-path.0=0/classes.dex
-renamed.0=classes.dex
