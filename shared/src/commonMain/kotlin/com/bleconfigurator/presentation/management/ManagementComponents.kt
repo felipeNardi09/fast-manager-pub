@@ -1,5 +1,6 @@
 package com.bleconfigurator.presentation.management
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,12 +31,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bleconfigurator.presentation.theme.BrandGold
 
 @Composable
 internal fun SectionCard(
@@ -46,13 +46,13 @@ internal fun SectionCard(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        color = ManagementColors.cardBackground,
         shape = RoundedCornerShape(12.dp)
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = title,
-                color = BrandGold,
+                color = ManagementColors.accent,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp
             )
@@ -84,14 +84,14 @@ internal fun ConfigRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyMedium,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = ManagementColors.onSurface
             )
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                fontSize = 12.sp,
+                color = ManagementColors.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.width(12.dp))
@@ -138,9 +138,6 @@ internal fun NumberInput(
         }
     }
 
-    val borderColor = MaterialTheme.colorScheme.outline
-    val onSurface = MaterialTheme.colorScheme.onSurface
-
     BasicTextField(
         value = localText,
         onValueChange = { newText ->
@@ -165,12 +162,12 @@ internal fun NumberInput(
         },
         singleLine = true,
         textStyle = TextStyle(
-            color = onSurface,
+            color = ManagementColors.onSurface,
             fontWeight = FontWeight.SemiBold,
             fontSize = 14.sp,
             textAlign = TextAlign.Center
         ),
-        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+        cursorBrush = SolidColor(ManagementColors.primary),
         keyboardOptions = KeyboardOptions(
             keyboardType = if (decimalPlaces == 0) KeyboardType.Number else KeyboardType.Decimal
         ),
@@ -180,7 +177,7 @@ internal fun NumberInput(
                 modifier = Modifier
                     .width(96.dp)
                     .height(36.dp)
-                    .border(1.dp, borderColor, RoundedCornerShape(8.dp))
+                    .border(1.dp, ManagementColors.outline, RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp, vertical = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -188,4 +185,24 @@ internal fun NumberInput(
             }
         }
     )
+}
+
+/** Caixa monoespaçada com a mensagem UART que um botão vai enviar. */
+@Composable
+internal fun UartPreviewBox(uartString: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ManagementColors.innerBackground, RoundedCornerShape(8.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = uartString,
+            fontFamily = FontFamily.Monospace,
+            fontSize = 13.sp,
+            color = Color(0xFF66BB6A),
+            modifier = Modifier.weight(1f)
+        )
+    }
 }

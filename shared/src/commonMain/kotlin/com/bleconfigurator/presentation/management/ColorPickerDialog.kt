@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
@@ -43,6 +42,9 @@ fun ColorPickerDialog(
     val current = Color(red = red / 255f, green = green / 255f, blue = blue / 255f)
 
     AlertDialog(
+        containerColor = ManagementColors.cardBackground,
+        titleContentColor = ManagementColors.onSurface,
+        textContentColor = ManagementColors.onSurface,
         onDismissRequest = onDismiss,
         title = { Text("Escolher cor") },
         text = {
@@ -56,14 +58,14 @@ fun ColorPickerDialog(
                             .height(48.dp)
                             .weight(1f)
                             .background(current, RoundedCornerShape(8.dp))
-                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
+                            .border(1.dp, ManagementColors.outline, RoundedCornerShape(8.dp))
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
                         text = current.toHexString(),
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 14.sp,
-                        color = MaterialTheme.colorScheme.onSurface
+                        color = ManagementColors.onSurface
                     )
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -91,12 +93,12 @@ fun ColorPickerDialog(
         },
         confirmButton = {
             TextButton(onClick = { onConfirm(current) }) {
-                Text("OK", fontWeight = FontWeight.SemiBold)
+                Text("OK", color = ManagementColors.accent, fontWeight = FontWeight.SemiBold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancelar")
+                Text("Cancelar", color = ManagementColors.onSurfaceVariant)
             }
         }
     )
@@ -124,7 +126,6 @@ private fun ChannelSlider(
             value = value.toFloat(),
             onValueChange = { onValueChange(it.toInt().coerceIn(0, 255)) },
             valueRange = 0f..255f,
-            steps = 0,
             colors = SliderDefaults.colors(
                 thumbColor = accent,
                 activeTrackColor = accent,
@@ -137,7 +138,7 @@ private fun ChannelSlider(
             text = value.toString().padStart(3),
             fontWeight = FontWeight.SemiBold,
             fontSize = 13.sp,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = ManagementColors.onSurface,
             modifier = Modifier.width(32.dp)
         )
     }

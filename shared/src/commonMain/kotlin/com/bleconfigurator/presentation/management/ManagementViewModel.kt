@@ -21,13 +21,12 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.builtins.MapSerializer
-import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import kotlin.random.Random
 
 @Serializable
 data class ManagementState(
+    // Campos 1-9 do CONFIG, obrigatórios em conjunto.
     val volumeDisplayed: Int = 300,
     val stepsForward: Int = 600,
     val stepsBackward: Int = 300,
@@ -37,7 +36,16 @@ data class ManagementState(
     val cupDistance: Int = 100,
     val ledColor: String = "FF0000",
     val clientTimeout: Int = 5,
-    val useHallPositioning: Boolean = true
+    val useHallPositioning: Boolean = false,
+    // Campos 10-15, opcionais no protocolo. Enviamos sempre, como faz o pague: campo
+    // ausente mantém o que estiver na flash da placa, e aí a tela mostraria um valor que
+    // não é o que a torneira está usando.
+    val integrationMode: IntegrationMode = IntegrationMode.NONE,
+    val comMode: ComMode = ComMode.BLE_AND_UART,
+    val bleGroup: BleGroup = BleGroup.OFF,
+    val liquidMl: Int = 400,
+    val rfidHexMode: Boolean = false,
+    val foamMs: Int = 2000
 )
 
 data class TestManagerState(
@@ -59,9 +67,6 @@ class ManagementViewModel(
     private val bleService: BleService,
     private val configStore: ConfigStore
 ) : ViewModel() {
-
-    private val json = Json { ignoreUnknownKeys = true }
-    private val statesMapSerializer = MapSerializer(String.serializer(), ManagementState.serializer())
 
     private val _statesByDevice = MutableStateFlow(loadPersistedStates())
     private val _messagesByDevice = MutableStateFlow<Map<String, List<ChatMessage>>>(emptyMap())
@@ -151,6 +156,7 @@ class ManagementViewModel(
             bleService.incomingMessages.collect { msg ->
                 platformLogInfo(LOG_TAG, "received from ${msg.deviceId} = ${msg.text}")
                 appendMessage(msg.deviceId, ChatMessage.Received(id = newId(), text = msg.text))
+                applyGetConfigResponse(msg.deviceId, msg.text)
             }
         }
         viewModelScope.launch {
@@ -184,6 +190,12 @@ class ManagementViewModel(
     fun updateLedColor(color: String) = updateState { it.copy(ledColor = color) }
     fun updateClientTimeout(value: Int) = updateState { it.copy(clientTimeout = value) }
     fun updateUseHallPositioning(value: Boolean) = updateState { it.copy(useHallPositioning = value) }
+    fun updateIntegrationMode(mode: IntegrationMode) = updateState { it.copy(integrationMode = mode) }
+    fun updateComMode(mode: ComMode) = updateState { it.copy(comMode = mode) }
+    fun updateBleGroup(group: BleGroup) = updateState { it.copy(bleGroup = group) }
+    fun updateLiquidMl(value: Int) = updateState { it.copy(liquidMl = value) }
+    fun updateRfidHexMode(value: Boolean) = updateState { it.copy(rfidHexMode = value) }
+    fun updateFoamMs(value: Int) = updateState { it.copy(foamMs = value) }
 
     fun sendZeroCalibration() {
         val deviceId = _selectedDeviceId.value ?: return
@@ -279,9 +291,30 @@ class ManagementViewModel(
 
     private inline fun updateState(transform: (ManagementState) -> ManagementState) {
         val deviceId = _selectedDeviceId.value ?: return
+        updateState(deviceId, transform)
+    }
+
+    private inline fun updateState(deviceId: String, transform: (ManagementState) -> ManagementState) {
         _statesByDevice.update { map ->
             map + (deviceId to transform(map[deviceId] ?: ManagementState()))
         }
+    }
+
+    /**
+     * Preenche os campos com a configuração que o dispositivo devolveu.
+     *
+     * Chamado para toda mensagem recebida, e não só depois do "Buscar configuração": a
+     * placa responde pelo canal ativo e o GET_CONFIG pode ter vindo de outro ponto (o
+     * próprio botão, um reenvio, outra ferramenta). Mensagem que não for GET_CONFIG válido
+     * não mexe em nada — o parser devolve null e o estado fica como está.
+     *
+     * Vai para o estado do dispositivo que respondeu, e não para a aba selecionada: com
+     * mais de uma torneira conectada, a resposta de uma não pode sobrescrever a outra.
+     */
+    private fun applyGetConfigResponse(deviceId: String, text: String) {
+        val snapshot = parseGetConfigResponse(text) ?: return
+        platformLogInfo(LOG_TAG, "get_config recebido de $deviceId, preenchendo campos = $snapshot")
+        updateState(deviceId) { it.withConfigSnapshot(snapshot) }
     }
 
     private inline fun updateTestState(transform: (TestManagerState) -> TestManagerState) {
@@ -335,14 +368,14 @@ class ManagementViewModel(
 
     private fun loadPersistedStates(): Map<String, ManagementState> {
         val raw = configStore.loadString(CONFIG_STORE_KEY) ?: return emptyMap()
-        return runCatching { json.decodeFromString(statesMapSerializer, raw) }
+        return runCatching { ManagementStateCodec.decode(raw) }
             .onFailure { platformLogInfo(LOG_TAG, "failed to load persisted states: ${it.message}") }
             .getOrDefault(emptyMap())
     }
 
     private fun persistStates(map: Map<String, ManagementState>) {
         runCatching {
-            configStore.saveString(CONFIG_STORE_KEY, json.encodeToString(statesMapSerializer, map))
+            configStore.saveString(CONFIG_STORE_KEY, ManagementStateCodec.encode(map))
         }.onFailure { platformLogInfo(LOG_TAG, "failed to persist states: ${it.message}") }
     }
 

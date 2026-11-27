@@ -11,4 +11,9 @@ enum class SensorModel(val label: String, val tickValue: Int) {
     SEA_1200("SEA 1200", 1200);
 
     val displayName: String get() = "$label ($tickValue)"
+
+    companion object {
+        /** Sensor cujo tick bate com o valor lido do dispositivo, ou null se for desconhecido. */
+        fun fromTick(tick: Int): SensorModel? = entries.firstOrNull { it.tickValue == tick }
+    }
 }

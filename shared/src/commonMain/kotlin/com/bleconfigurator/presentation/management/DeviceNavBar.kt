@@ -23,15 +23,16 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.BluetoothConnected
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -92,16 +93,16 @@ private fun SelectedDeviceHeader(
             else
                 Icons.Default.Bluetooth,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = ManagementColors.accent,
             modifier = Modifier.size(18.dp)
         )
         Spacer(Modifier.width(8.dp))
         Text(
             text = selected?.label ?: "Nenhum dispositivo selecionado",
             modifier = Modifier.weight(1f),
-            color = MaterialTheme.colorScheme.onSurface,
+            color = ManagementColors.onSurface,
             fontWeight = FontWeight.SemiBold,
-            style = MaterialTheme.typography.titleSmall,
+            fontSize = 14.sp,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -117,19 +118,16 @@ private fun DeviceTabChip(
     onClick: () -> Unit
 ) {
     val containerColor = when {
-        selected -> MaterialTheme.colorScheme.primary
-        tab.isConnected -> MaterialTheme.colorScheme.surfaceVariant
-        else -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
+        selected -> ManagementColors.accent
+        tab.isConnected -> ManagementColors.cardBackground
+        else -> ManagementColors.cardBackground.copy(alpha = 0.6f)
     }
-    val contentColor = if (selected)
-        MaterialTheme.colorScheme.onPrimary
-    else
-        MaterialTheme.colorScheme.onSurface
+    val contentColor = if (selected) ManagementColors.background else ManagementColors.onSurface
     val contentAlpha = if (tab.isConnected) 1f else 0.5f
     val borderModifier = if (selected) {
         Modifier.border(
             width = 1.5.dp,
-            color = MaterialTheme.colorScheme.primary,
+            color = ManagementColors.accent,
             shape = RoundedCornerShape(14.dp)
         )
     } else {
@@ -152,10 +150,7 @@ private fun DeviceTabChip(
                 modifier = Modifier
                     .size(8.dp)
                     .background(
-                        color = if (tab.isConnected)
-                            MaterialTheme.colorScheme.tertiary
-                        else
-                            MaterialTheme.colorScheme.outline,
+                        color = if (tab.isConnected) ConnectedDot else ManagementColors.onSurfaceVariant,
                         shape = CircleShape
                     )
             )
@@ -164,7 +159,7 @@ private fun DeviceTabChip(
                 text = shortLabel(tab.label),
                 color = contentColor.copy(alpha = contentAlpha),
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                style = MaterialTheme.typography.labelMedium,
+                fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -175,18 +170,20 @@ private fun DeviceTabChip(
 @Composable
 private fun DeviceCountBadge(connected: Int, total: Int) {
     Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        color = ManagementColors.innerBackground,
         shape = CircleShape
     ) {
         Text(
             text = "$connected/$total",
-            color = MaterialTheme.colorScheme.onSecondaryContainer,
+            color = ManagementColors.accent,
             fontWeight = FontWeight.SemiBold,
-            style = MaterialTheme.typography.labelSmall,
+            fontSize = 11.sp,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
         )
     }
 }
+
+private val ConnectedDot = Color(0xFF66BB6A)
 
 private fun shortLabel(label: String): String {
     val trimmed = label.trim()

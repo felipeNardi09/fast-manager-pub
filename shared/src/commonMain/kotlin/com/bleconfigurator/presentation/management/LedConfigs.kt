@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,7 +22,6 @@ import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,7 +38,6 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bleconfigurator.presentation.theme.BrandGold
 
 @Composable
 fun LedConfigs(
@@ -64,14 +63,14 @@ fun LedConfigs(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "LED Color",
-                    style = MaterialTheme.typography.bodyMedium,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
+                    color = ManagementColors.onSurface
                 )
                 Text(
                     text = "Cor do LED (RRGGBB)",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    fontSize = 12.sp,
+                    color = ManagementColors.onSurfaceVariant
                 )
             }
         }
@@ -85,7 +84,7 @@ fun LedConfigs(
                 modifier = Modifier
                     .size(36.dp)
                     .background(parsedColor, RoundedCornerShape(6.dp))
-                    .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(6.dp))
+                    .border(1.dp, ManagementColors.outline, RoundedCornerShape(6.dp))
             )
             Spacer(modifier = Modifier.width(8.dp))
             BasicTextField(
@@ -93,11 +92,11 @@ fun LedConfigs(
                 onValueChange = { if (it.length <= 6) onLedColorChange(it.uppercase()) },
                 singleLine = true,
                 textStyle = TextStyle(
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = ManagementColors.onSurface,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 14.sp
                 ),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                cursorBrush = SolidColor(ManagementColors.primary),
                 keyboardOptions = KeyboardOptions(
                     keyboardType = KeyboardType.Ascii,
                     capitalization = KeyboardCapitalization.Characters
@@ -106,7 +105,7 @@ fun LedConfigs(
                     Box(
                         modifier = Modifier
                             .width(80.dp)
-                            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
+                            .border(1.dp, ManagementColors.outline, RoundedCornerShape(8.dp))
                             .padding(horizontal = 10.dp, vertical = 8.dp),
                         contentAlignment = Alignment.Center
                     ) {
@@ -118,14 +117,11 @@ fun LedConfigs(
             Button(
                 onClick = { showPicker = true },
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    contentColor = MaterialTheme.colorScheme.onSurface
+                    containerColor = ManagementColors.innerBackground,
+                    contentColor = ManagementColors.onSurface
                 ),
                 shape = RoundedCornerShape(8.dp),
-                contentPadding = androidx.compose.foundation.layout.PaddingValues(
-                    horizontal = 12.dp,
-                    vertical = 8.dp
-                )
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.ColorLens,

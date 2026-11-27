@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 private data class QualityLevel(
     val bars: Int,
@@ -27,15 +27,14 @@ private data class QualityLevel(
     val color: Color
 )
 
-@Composable
 private fun qualityFor(rssi: Int?): QualityLevel {
-    val errorColor = MaterialTheme.colorScheme.error
-    val tertiary = MaterialTheme.colorScheme.tertiary
-    val primary = MaterialTheme.colorScheme.primary
+    val errorColor = Color(0xFFEF5350)
+    val excellent = Color(0xFF66BB6A)
+    val primary = ManagementColors.primary
     val warn = Color(0xFFE6A700)
     return when {
-        rssi == null -> QualityLevel(0, "Sem sinal", MaterialTheme.colorScheme.outline)
-        rssi >= -60 -> QualityLevel(4, "Excelente", tertiary)
+        rssi == null -> QualityLevel(0, "Sem sinal", ManagementColors.onSurfaceVariant)
+        rssi >= -60 -> QualityLevel(4, "Excelente", excellent)
         rssi >= -70 -> QualityLevel(3, "Bom", primary)
         rssi >= -80 -> QualityLevel(2, "Razoável", warn)
         rssi >= -90 -> QualityLevel(1, "Fraco", errorColor)
@@ -51,7 +50,7 @@ fun ConnectionQualityIndicator(
     val quality = qualityFor(rssi)
     Surface(
         modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceVariant,
+        color = ManagementColors.cardBackground,
         shape = RoundedCornerShape(10.dp)
     ) {
         Row(
@@ -63,15 +62,15 @@ fun ConnectionQualityIndicator(
             Text(
                 text = "Sinal: ${quality.label}",
                 modifier = Modifier.weight(1f),
-                style = MaterialTheme.typography.bodyMedium,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = ManagementColors.onSurface
             )
             if (rssi != null) {
                 Text(
                     text = "$rssi dBm",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    fontSize = 12.sp,
+                    color = ManagementColors.onSurfaceVariant
                 )
             }
         }
@@ -80,7 +79,7 @@ fun ConnectionQualityIndicator(
 
 @Composable
 private fun SignalBars(level: Int, color: Color) {
-    val inactive = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+    val inactive = ManagementColors.outline
     Row(
         verticalAlignment = Alignment.Bottom,
         horizontalArrangement = Arrangement.spacedBy(3.dp),

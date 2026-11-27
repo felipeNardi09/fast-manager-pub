@@ -3,7 +3,6 @@ package com.bleconfigurator.presentation.management
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,7 +23,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,33 +34,16 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.bleconfigurator.presentation.theme.BrandGold
 
 @Composable
 fun ChatComponent(
     state: ChatUiState,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        shape = RoundedCornerShape(12.dp)
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
-                text = "CHAT",
-                color = BrandGold,
-                fontWeight = FontWeight.Bold,
-                fontSize = 14.sp
-            )
-            Spacer(Modifier.height(8.dp))
-            ConnectionHeader(
-                isConnected = state.isConnected,
-                label = state.connectionLabel
-            )
-            Spacer(Modifier.height(12.dp))
-            MessagesList(messages = state.messages)
-        }
+    SectionCard(title = "CHAT", modifier = modifier) {
+        ConnectionHeader(isConnected = state.isConnected, label = state.connectionLabel)
+        Spacer(Modifier.height(12.dp))
+        MessagesList(messages = state.messages)
     }
 }
 
@@ -71,23 +52,22 @@ private fun ConnectionHeader(isConnected: Boolean, label: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp))
+            .background(ManagementColors.innerBackground, RoundedCornerShape(8.dp))
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
             imageVector = if (isConnected) Icons.Default.BluetoothConnected else Icons.Default.Bluetooth,
             contentDescription = null,
-            tint = if (isConnected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+            tint = if (isConnected) ManagementColors.primary else ManagementColors.onSurfaceVariant,
             modifier = Modifier.size(20.dp)
         )
         Spacer(Modifier.width(8.dp))
         Text(
             text = label,
-            style = MaterialTheme.typography.bodyMedium,
+            fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface
+            color = ManagementColors.onSurface
         )
     }
 }
@@ -105,9 +85,9 @@ private fun MessagesList(messages: List<ChatMessage>) {
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Nenhuma mensagem ainda. Toque em \"ENVIAR CONFIG\" para enviar a configuração ao dispositivo.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    text = "Nenhuma mensagem ainda. Use os botões de envio acima para se comunicar com o dispositivo.",
+                    fontSize = 12.sp,
+                    color = ManagementColors.onSurfaceVariant
                 )
             }
         } else {
@@ -131,7 +111,7 @@ private fun MessagesList(messages: List<ChatMessage>) {
     }
 }
 
-private val CHAT_HEIGHT = 280.dp
+private val CHAT_HEIGHT = 125.dp
 
 @Composable
 private fun SentBubble(message: ChatMessage.Sent) {
@@ -169,14 +149,14 @@ private fun ReceivedBubble(message: ChatMessage.Received) {
         horizontalArrangement = Arrangement.Start
     ) {
         Surface(
-            color = MaterialTheme.colorScheme.surface,
+            color = ManagementColors.innerBackground,
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier.widthIn(max = 280.dp)
         ) {
             Text(
                 text = message.text,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                color = MaterialTheme.colorScheme.onSurface,
+                color = ManagementColors.onSurface,
                 fontFamily = FontFamily.Monospace,
                 fontSize = 12.sp
             )

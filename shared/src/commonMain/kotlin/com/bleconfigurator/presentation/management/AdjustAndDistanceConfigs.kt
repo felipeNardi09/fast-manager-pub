@@ -7,7 +7,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Science
 import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.filled.WaterDrop
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -39,11 +38,7 @@ fun AdjustAndDistanceConfigs(
             title = "Valor do tap (mL)",
             subtitle = "Volume medido na torneira"
         ) {
-            NumberInput(
-                value = valorTap,
-                onValueChange = onValorTapChange,
-                minValue = 1
-            )
+            NumberInput(value = valorTap, onValueChange = onValorTapChange, minValue = 1)
         }
         Spacer(modifier = Modifier.height(12.dp))
         ConfigRow(
@@ -52,17 +47,13 @@ fun AdjustAndDistanceConfigs(
             title = "Valor da proveta (mL)",
             subtitle = "Volume de referência na proveta"
         ) {
-            NumberInput(
-                value = valorProveta,
-                onValueChange = onValorProvetaChange,
-                minValue = 1
-            )
+            NumberInput(value = valorProveta, onValueChange = onValorProvetaChange, minValue = 1)
         }
         Spacer(modifier = Modifier.height(16.dp))
         Column {
             Text(
                 text = "CALIBRAÇÃO",
-                color = MaterialTheme.colorScheme.primary,
+                color = ManagementColors.primary,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp
             )
@@ -72,14 +63,14 @@ fun AdjustAndDistanceConfigs(
                     val cents = (calibrationPct * 100).toInt()
                     "${cents / 100}.${(cents % 100).toString().padStart(2, '0')}%"
                 },
-                style = MaterialTheme.typography.headlineSmall,
+                fontSize = 24.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
+                color = ManagementColors.onSurface
             )
             Text(
                 text = "adjust = ${if (valorProveta > 0) (valorTap.toDouble() / valorProveta.toDouble() * 1000).toInt() else 1000}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                fontSize = 12.sp,
+                color = ManagementColors.onSurfaceVariant
             )
         }
         Spacer(modifier = Modifier.height(12.dp))
@@ -89,10 +80,7 @@ fun AdjustAndDistanceConfigs(
             title = "Cup Distance",
             subtitle = "Distância / parâmetro do copo"
         ) {
-            NumberInput(
-                value = cupDistance,
-                onValueChange = onCupDistanceChange
-            )
+            NumberInput(value = cupDistance, onValueChange = onCupDistanceChange)
         }
     }
 }

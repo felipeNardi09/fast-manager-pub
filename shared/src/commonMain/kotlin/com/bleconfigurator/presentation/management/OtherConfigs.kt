@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.GpsFixed
+import androidx.compose.material.icons.filled.Nfc
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -16,8 +17,10 @@ import androidx.compose.ui.unit.dp
 fun OtherConfigs(
     clientTimeout: Int,
     useHallPositioning: Boolean,
+    rfidHexMode: Boolean,
     onClientTimeoutChange: (Int) -> Unit,
     onUseHallPositioningChange: (Boolean) -> Unit,
+    onRfidHexModeChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     SectionCard(title = "5. OUTROS", modifier = modifier) {
@@ -27,10 +30,7 @@ fun OtherConfigs(
             title = "Client Timeout (s)",
             subtitle = "Timeout do cliente"
         ) {
-            NumberInput(
-                value = clientTimeout,
-                onValueChange = onClientTimeoutChange
-            )
+            NumberInput(value = clientTimeout, onValueChange = onClientTimeoutChange)
         }
         Spacer(modifier = Modifier.height(12.dp))
         ConfigRow(
@@ -39,14 +39,28 @@ fun OtherConfigs(
             title = "Use Hall Positioning",
             subtitle = "Usar posicionamento por sensor Hall"
         ) {
-            Switch(
-                checked = useHallPositioning,
-                onCheckedChange = onUseHallPositioningChange,
-                colors = SwitchDefaults.colors(
-                    checkedTrackColor = Color(0xFF2979FF),
-                    checkedThumbColor = Color.White
-                )
-            )
+            ConfigSwitch(checked = useHallPositioning, onCheckedChange = onUseHallPositioningChange)
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        ConfigRow(
+            icon = Icons.Default.Nfc,
+            iconTint = Color(0xFFFFB74D),
+            title = "RFID em hexadecimal",
+            subtitle = "Campo 14 · ID do cartão em hexa em vez de decimal"
+        ) {
+            ConfigSwitch(checked = rfidHexMode, onCheckedChange = onRfidHexModeChange)
         }
     }
+}
+
+@Composable
+private fun ConfigSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        colors = SwitchDefaults.colors(
+            checkedTrackColor = Color(0xFF2979FF),
+            checkedThumbColor = Color.White
+        )
+    )
 }

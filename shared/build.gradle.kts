@@ -54,6 +54,12 @@ kotlin {
             }
         }
 
+        val commonTest by getting {
+            dependencies {
+                implementation(kotlin("test"))
+            }
+        }
+
         val androidMain by getting {
             dependencies {
                 implementation(libs.kotlinx.coroutines.android)
@@ -72,6 +78,11 @@ kotlin {
             iosX64Main.dependsOn(this)
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "com.bleconfigurator.resources"
+    publicResClass = false
 }
 
 android {

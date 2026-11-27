@@ -25,9 +25,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val GreenStart = Color(0xFF2E7D32)
-private val RedStop = Color(0xFFC62828)
-
 @Composable
 fun TestManager(
     state: TestManagerState,
@@ -111,7 +108,7 @@ fun TestManager(
 
 @Composable
 private fun ToggleButton(isRunning: Boolean, onClick: () -> Unit) {
-    val containerColor = if (isRunning) RedStop else GreenStart
+    val containerColor = if (isRunning) ManagementColors.redStop else ManagementColors.greenStart
     val label = if (isRunning) "PARAR TESTE" else "INICIAR TESTE"
     val icon: ImageVector = if (isRunning) Icons.Default.Stop else Icons.Default.PlayArrow
 
